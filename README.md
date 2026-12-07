@@ -138,17 +138,23 @@ Como limitação, os resultados foram obtidos em uma base de dados específica e
 
 ## 🔄 Diferenças em relação à abordagem apresentada pela Expert
 
-Durante o desenvolvimento do projeto, foram realizados experimentos que ampliaram a abordagem inicialmente apresentada pela Expert.
+Durante o desenvolvimento do projeto, foram realizados experimentos adicionais e exploradas estratégias diferentes das apresentadas inicialmente pela Expert. O objetivo foi aprofundar a análise e compreender como diferentes escolhas de modelagem e avaliação influenciam a detecção de fraudes.
 
 Entre as principais diferenças, destacam-se:
 
-- **Random Forest com profundidade limitada:** além do modelo original, foi avaliada uma versão com `max_depth=10`, permitindo observar como a limitação da profundidade das árvores influencia os resultados.
-- **Ajuste do peso das classes no XGBoost:** foi utilizado `scale_pos_weight` para considerar o desbalanceamento entre transações normais e fraudulentas.
-- **Otimização da Regressão Logística:** foi aplicado GridSearchCV para testar diferentes combinações de hiperparâmetros, utilizando Recall como critério de avaliação.
-- **Avaliação do threshold com validação:** foram testados diferentes limiares em um conjunto de validação, permitindo escolher o threshold 0,4 antes da avaliação final no conjunto de teste.
-- **Comparação mais ampla dos modelos:** foram analisadas diferentes métricas, matrizes de confusão e curvas ROC e Precision-Recall para compreender melhor os resultados.
+- **Avaliação de diferentes thresholds:** a Expert sugeriu testar o limiar de decisão 0,3. Além desse experimento, foram avaliados outros limiares, utilizando um conjunto de validação para orientar a escolha. O threshold 0,4 foi selecionado por priorizar a identificação de fraudes, mantendo um equilíbrio entre Recall e Precision.
 
-Esses experimentos permitiram aprofundar a análise do problema e compreender como diferentes escolhas de modelagem e avaliação podem influenciar a detecção de fraudes.
+- **Estratégias para lidar com o desbalanceamento:** em vez de realizar os experimentos de undersampling e oversampling sugeridos, foram utilizadas estratégias de ponderação das classes, com `class_weight="balanced"` na Regressão Logística e no Random Forest, e `scale_pos_weight` no XGBoost.
+
+- **Comparação do Random Forest:** além de avaliar o modelo sem limite explícito de profundidade, foi realizado um experimento com `max_depth=10`, permitindo comparar o impacto dessa configuração sobre a precisão, o recall e o F1 da classe de fraude.
+
+- **Ajuste do peso das classes no XGBoost:** foi utilizado `scale_pos_weight` para atribuir maior importância à classe minoritária durante o treinamento.
+
+- **Otimização da Regressão Logística:** foi aplicado GridSearchCV para testar diferentes combinações de hiperparâmetros, utilizando Recall como critério de avaliação.
+
+- **Avaliação mais ampla dos modelos:** foram comparados Regressão Logística, Random Forest e XGBoost por meio de Precision, Recall, F1, matrizes de confusão e curvas ROC e Precision-Recall.
+
+Esses experimentos permitiram explorar alternativas à abordagem inicial, aprofundar a compreensão sobre o desbalanceamento dos dados e avaliar como diferentes decisões podem afetar a capacidade de identificar transações fraudulentas.
 
 ## 🚀 Como executar o projeto
 
