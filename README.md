@@ -162,7 +162,7 @@ Não é necessário adicionar o arquivo CSV ao repositório.
 ## 📁 Estrutura do repositório
 
 ```text
-deteccao-de-fraudes-cartao-credito/
+deteccao-de-fraudes-em-cartoes-de-credito/
 │
 ├── README.md
 │
